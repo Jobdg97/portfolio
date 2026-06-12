@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Job de Groot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATIEBALK
+     onclick="showPage('...')" wisselt van pagina via sketch.js,
+     zonder dat de browser opnieuw laadt
+══════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Job de Groot</a>
+  <ul class="nav-links">
+    <li><a id="nav-work"    onclick="showPage('home')" class="active">Work</a></li>
+    <li><a id="nav-about"   onclick="showPage('about')">About</a></li>
+    <li><a id="nav-contact" onclick="showPage('about'); scrollToContact()">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: HOME
+     - hero met naam, intro en profielfoto
+     - lijst met alle 4 projecten
+     - contact-sectie onderaan
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO: intro + profielfoto -->
+  <section class="home-hero">
+    <div>
+      <p class="hero-eyebrow">Designer - Editor - Maker</p>
+      <h1 class="hero-title">Job<br><em>de Groot</em></h1>
+      <p class="hero-body">
+        Ik ben een Multimedia Designer aan Hogeschool Zuyd Maastricht met een passie voor audiovisueel design. Ik ontwerp, bedenk en maak — van visuele concepten tot video en motion.
+      </p>
+    </div>
+    <!-- Profielfoto, wordt 1.5x ingezoomd via CSS (.hero-photo img) -->
+    <div class="hero-photo">
+      <img src="assets/headerfoto.jpeg" alt="Job de Groot" />
+    </div>
+  </section>
+
+  <!-- PROJECTENLIJST: elke kaart linkt naar zijn eigen projectpagina -->
+  <section class="projects-section">
+    <div class="section-header">
+      <span class="section-label">Mijn projecten</span>
+      <span class="section-count">04</span> <!-- handmatig bijhouden bij toevoegen project -->
+    </div>
+
+    <!-- Project 01: Geen kobalt, Geen telefoon -->
+    <div class="project-card" onclick="showPage('project-1')">
+      <span class="proj-num">01</span>
+      <div class="proj-info">
+        <div class="proj-title">Geen kobalt, Geen telefoon</div>
+        <p class="proj-desc">Samen met het CBS Heerlen brachten we de wereld achter kobalt tot leven in een Multimedia Story.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="assets/kobalt3.jpg" alt="Geen kobalt, Geen telefoon" />
+      </div>
+    </div>
+
+    <!-- Project 02: Roda Run -->
+    <div class="project-card" onclick="showPage('project-2')">
+      <span class="proj-num">02</span>
+      <div class="proj-info">
+        <div class="proj-title">Roda Run</div>
+        <p class="proj-desc">Voor Roda Run — een jaarlijks hardloopevenement als initiatief van Gezond Mijnstreek — verzorgden we de foto- en videoproductie voor hun sociale platformen.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="assets/roda.jpg" alt="Roda Run" />
+      </div>
+    </div>
+
+    <!-- Project 03: MiniBytes -->
+    <div class="project-card" onclick="showPage('project-3')">
+      <span class="proj-num">03</span>
+      <div class="proj-info">
+        <div class="proj-title">MiniBytes</div>
+        <p class="proj-desc">Voor een fictief bedrijf dat onlinecursussen verkoopt aan docenten ontwikkelden we een lesmethode waarmee kinderen op een toegankelijke manier leren programmeren — inclusief website, huisstijl en promotievideo.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="assets/minibytes.JPG" alt="MiniBytes" />
+      </div>
+    </div>
+
+    <!-- Project 04: The Design Papers -->
+    <div class="project-card" onclick="showPage('project-4')">
+      <span class="proj-num">04</span>
+      <div class="proj-info">
+        <div class="proj-title">The Design Papers</div>
+        <p class="proj-desc">Een fictief magazine waarvoor ik het volledige webontwerp verzorgde en een eigen artikel schreef over social media verslaving.</p>
+      </div>
+      <div class="proj-thumb">
+        <img src="assets/designpapers2.jpg" alt="The Design Papers" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT-OPROEP onderaan de homepage, linkt door naar about-pagina -->
+  <section class="home-contact">
+    <div class="home-contact-inner">
+      <p class="hero-eyebrow">Contact</p>
+      <h2 class="home-contact-title">Laten we in contact komen</h2>
+      <p class="home-contact-sub">Op zoek naar een gemotiveerde stagiair? Ik sta open voor nieuwe kansen.</p>
+      <a class="home-contact-btn" onclick="showPage('about'); scrollToContact()">
+        Neem contact op →
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: PROJECT 1 — Geen kobalt, Geen telefoon
+     Heeft een live-preview (iframe) van de gemaakte site
+══════════════════════════════════════════ -->
+<div class="page" id="page-project-1">
+
+  <!-- Header: titel/subtitel links, live-preview van de site rechts -->
+  <div class="proj-page-header">
+    <a class="back-link" onclick="showPage('home')">← terug naar work</a>
+    <div class="proj-header-grid">
+      <div class="proj-header-left">
+        <h2 class="proj-page-title">Geen kobalt, Geen telefoon</h2>
+        <p class="proj-page-subtitle">
+          Samen met het CBS Heerlen brachten we de wereld achter kobalt tot leven in een Multimedia Story.
+        </p>
+      </div>
+      <div class="proj-site-preview">
+        <iframe src="https://mia-mms-2526.github.io/team02/" title="Geen kobalt, Geen telefoon" scrolling="no"></iframe>
+        <div class="proj-site-preview-overlay">
+          <a class="proj-site-preview-btn" href="https://mia-mms-2526.github.io/team02/" target="_blank">
+            Bekijk de hele story →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body: hoofdverhaal links (proces/bijdrage/resultaat), info rechts -->
+  <div class="proj-page-body">
+
+    <div class="proj-body-main">
+
+      <!-- Sectie 1: Het proces -->
+      <div class="content-section">
+        <p class="content-eyebrow">Het proces</p>
+        <h3 class="content-heading">Uitdaging &amp; aanpak</h3>
+        <p class="content-body">
+          De opdracht was om als groep het verhaal achter een kritieke grondstof tot leven te brengen —
+          en de droge data van het CBS om te zetten in een verhaal dat voor jong en oud interessant en
+          behapbaar is. Wij kozen voor kobalt, een grondstof die in vrijwel elke moderne accu zit en
+          waarvoor nog geen alternatief is gevonden.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          Meer dan 80% van de wereldwijde kobaltvoorraad bevindt zich in DR Congo, waar de
+          omstandigheden voor mijnwerkers zwaar en vaak gevaarlijk zijn. Dat contrast — een grondstof
+          die onmisbaar is voor onze smartphones en elektrische auto's, gewonnen onder erbarmelijke
+          omstandigheden — vormde de kern van ons verhaal.
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/kobalt.jpg" alt="Geen kobalt, Geen telefoon" />
+      </div>
+
+      <!-- Sectie 2: Mijn bijdrage -->
+      <div class="content-section">
+        <p class="content-eyebrow">Mijn bijdrage</p>
+        <h3 class="content-heading">Wat ik heb gedaan</h3>
+        <p class="content-body">
+          Het ontwerp van de Multimedia Story was een teameffort — samen hebben we veel gesparrd
+          totdat we het gewenste resultaat hadden bereikt. Daarna splitsten we de taken op en ging
+          ik aan de slag met de intro- en outrovideo.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          De introvideo had als doel de gebruiker in te leiden in het verhaal, voordat die er zelf
+          in dook. De outrovideo sloot het geheel af met de kernboodschap van het project, één
+          laatste keer helder en krachtig meegegeven: <em>Geen kobalt, geen telefoon.</em>
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/premiere.jpg" alt="Premiere Pro — intro- en outrovideo" />
+      </div>
+
+      <!-- Sectie 3: Resultaat -->
+      <div class="content-section">
+        <p class="content-eyebrow">Resultaat</p>
+        <h3 class="content-heading">Opgeleverd</h3>
+        <p class="content-body">
+          Het eindresultaat was iets waar wij als team én het CBS ontzettend enthousiast over waren.
+          De visuele stijl van de Multimedia Story sloot goed aan bij het onderwerp, en bezoekers gaven aan
+          dat ze het gevoel hadden iets te hebben opgestoken. De story was overzichtelijk en goed
+          volgbaar voor jong en oud — een geslaagd project op alle fronten.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Zijbalk: rol, tools, opdrachtgever -->
+    <div class="proj-body-side">
+      <div class="side-group">
+        <div class="side-label">Rol</div>
+        <div class="side-value">Video-editor en Designer</div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Tools &amp; technologie</div>
+        <div class="side-tags">
+          <span class="side-tag">Premiere Pro</span>
+          <span class="side-tag">Photoshop</span>
+          <span class="side-tag">Illustrator</span>
+          <span class="side-tag">Visual Studio Code</span>
+          <span class="side-tag">Figma</span>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Opdrachtgever</div>
+        <div class="side-value">CBS Heerlen</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigatie naar vorig/volgend project -->
+  <div class="proj-nav-bottom">
+    <div class="proj-nav-item" onclick="showPage('home')">
+      <div class="proj-nav-dir">← Terug</div>
+      <div class="proj-nav-title">Alle projecten</div>
+    </div>
+    <div class="proj-nav-item" onclick="showPage('project-2')">
+      <div class="proj-nav-dir">Volgende →</div>
+      <div class="proj-nav-title">Roda Run</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: PROJECT 2 — Roda Run
+     Heeft i.p.v. de standaard preview een masonry-fotogalerij
+══════════════════════════════════════════ -->
+<div class="page" id="page-project-2">
+
+  <!-- Header: alleen titel/subtitel, geen iframe-preview -->
+  <div class="proj-page-header">
+    <a class="back-link" onclick="showPage('home')">← terug naar work</a>
+    <h2 class="proj-page-title">Roda Run</h2>
+    <p class="proj-page-subtitle">
+      Voor Roda Run — een jaarlijks sportevenement als initiatief van Gezond Mijnstreek — verzorgden we de foto- en videoproductie voor hun sociale platformen.
+    </p>
+  </div>
+
+  <!-- Fotogalerij: masonry-layout via CSS columns, met fade-out onderaan -->
+  <div class="roda-gallery">
+    <div class="roda-gallery-inner">
+      <div class="roda-item"><img src="assets/rodarun1s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun4s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun14.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun5s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun6s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun3.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun7s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun8s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun11.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun10s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun12s.jpg" alt="Roda Run" /></div>
+      <div class="roda-item"><img src="assets/rodarun13s.jpg" alt="Roda Run" /></div>
+    </div>
+    <div class="roda-gallery-fade"></div>
+  </div>
+
+  <div class="proj-page-body">
+
+    <div class="proj-body-main">
+
+      <div class="content-section">
+        <p class="content-eyebrow">Het proces</p>
+        <h3 class="content-heading">Uitdaging &amp; aanpak</h3>
+        <p class="content-body">
+          Voor de jaarlijkse Roda Run, een evenement georganiseerd door Gezond Mijnstreek, was er behoefte aan professionele foto- en videoproductie om het evenement op sociale media te promoten en vast te leggen. Mijn taak was om de sfeer, energie en het plezier van de dag vast te leggen in zowel foto's als korte video's die geschikt waren voor platforms zoals Instagram en Facebook.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Mijn bijdrage</p>
+        <h3 class="content-heading">Wat ik heb gedaan</h3>
+        <p class="content-body">
+          Samen met mijn medestudent Cas Janssen hebben we de volledige dag gedekt — ik als fotograaf, Cas als videograaf. Van het kinderprogramma in de ochtend tot de hardlooptocht voor volwassenen: ik heb de hele dag gevolgd en probeerde elk moment zo goed mogelijk vast te leggen. De selectie hierboven geeft een beeld van het eindresultaat.
+        </p>
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Resultaat</p>
+        <h3 class="content-heading">Opgeleverd</h3>
+        <p class="content-body">
+          Na de bewerking van zowel de foto's als de aftermovie leverden we een compleet pakket op dat direct klaar was voor sociale media. Snelheid was daarbij essentieel — hoe langer je wacht, hoe minder relevant het materiaal wordt. De opdrachtgever was erg tevreden met het eindresultaat, en de beelden werden goed ontvangen. Het was een waardevolle ervaring om te leren werken onder tijdsdruk en snel kwalitatief en professioneel materiaal te leveren.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="proj-body-side">
+      <div class="side-group">
+        <div class="side-label">Rol</div>
+        <div class="side-value">Fotograaf</div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Tools &amp; technologie</div>
+        <div class="side-tags">
+          <span class="side-tag">Photoshop</span>
+          <span class="side-tag">Lightroom</span>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Opdrachtgever</div>
+        <div class="side-value">Gezond Mijnstreek</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav-bottom">
+    <div class="proj-nav-item" onclick="showPage('project-1')">
+      <div class="proj-nav-dir">← Vorige</div>
+      <div class="proj-nav-title">Geen kobalt, Geen telefoon</div>
+    </div>
+    <div class="proj-nav-item" onclick="showPage('project-3')">
+      <div class="proj-nav-dir">Volgende →</div>
+      <div class="proj-nav-title">MiniBytes</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: PROJECT 3 — MiniBytes
+══════════════════════════════════════════ -->
+<div class="page" id="page-project-3">
+
+  <div class="proj-page-header">
+    <a class="back-link" onclick="showPage('home')">← terug naar work</a>
+    <div class="proj-header-grid">
+      <div class="proj-header-left">
+        <h2 class="proj-page-title">MiniBytes</h2>
+        <p class="proj-page-subtitle">
+          Voor een fictief bedrijf dat onlinecursussen verkoopt aan docenten op middelbare scholen ontwikkelden we een lesmethode waarmee kinderen op een simpele en toegankelijke manier leren programmeren.
+        </p>
+      </div>
+      <div class="proj-site-preview">
+        <iframe src="https://mia-dp-2425.github.io/team03/" title="MiniBytes" scrolling="no"></iframe>
+        <div class="proj-site-preview-overlay">
+          <a class="proj-site-preview-btn" href="https://mia-dp-2425.github.io/team03/" target="_blank">
+            Bekijk het project →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-page-body">
+
+    <div class="proj-body-main">
+
+      <div class="content-section">
+        <p class="content-eyebrow">Het proces</p>
+        <h3 class="content-heading">Uitdaging &amp; aanpak</h3>
+        <p class="content-body">
+          MiniBytes was een project in samenwerking met het Bernard Lievengoed College. Als groep
+          startten we een fictief bedrijf op dat onlinecursussen verkoopt aan docenten op middelbare
+          scholen — cursussen waarmee leerlingen op een simpele en toegankelijke manier leren
+          programmeren.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          Voor dit bedrijf bouwden we een website waarop onze cursussen worden aangeboden, en gaven
+          we het bedrijf een eigen logo en huisstijl. Daarnaast maakten we een promotievideo waarin
+          we onder andere een code-expert en een lerares interviewden.
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/minib1.jpg" alt="MiniBytes" />
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Mijn bijdrage</p>
+        <h3 class="content-heading">Wat ik heb gedaan</h3>
+        <p class="content-body">
+          Mijn taken binnen dit project waren onder andere het ontwikkelen van de cursus zelf — de
+          oefeningen en uitleg die leerlingen doorlopen — en het meeontwerpen van onze website en de
+          huisstijl van het bedrijf. Daarnaast heb ik de promotievideo geëdit en de mensen in de
+          video geïnterviewd, waaronder de code-expert en de lerares.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          De lerares die we interviewden was niet zomaar gekozen: het was de docent van de klas
+          waar we op het Bernard Lievengoed College les hebben gegeven. De cursus die we hadden
+          ontwikkeld, met alle oefeningen en uitleg, hebben we namelijk daadwerkelijk gegeven aan
+          een eerste klas van die school.
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/minib2.JPG" alt="MiniBytes" />
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Resultaat</p>
+        <h3 class="content-heading">Opgeleverd</h3>
+        <p class="content-body">
+          Het resultaat was een compleet pakket: een website voor het fictieve bedrijf, een eigen
+          logo en huisstijl, een lesmethode met oefeningen die we zelf hebben ontwikkeld en
+          uitgeprobeerd in de praktijk, en een promotievideo die ik volledig heb geëdit. Door de
+          cursus echt te geven aan een klas op het Bernard Lievengoed College kregen we directe feedback op ons
+          materiaal en zagen we hoe leerlingen daadwerkelijk hun eerste stappen in programmeren
+          zetten.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="proj-body-side">
+      <div class="side-group">
+        <div class="side-label">Rol</div>
+        <div class="side-value">Cursusontwikkelaar, Video-editor &amp; Designer</div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Tools &amp; technologie</div>
+        <div class="side-tags">
+          <span class="side-tag">Premiere Pro</span>
+          <span class="side-tag">Illustrator</span>
+          <span class="side-tag">Photoshop</span>
+          <span class="side-tag">Figma</span>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Opdrachtgever</div>
+        <div class="side-value">CMD x Bernard Lievengoed College</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proj-nav-bottom">
+    <div class="proj-nav-item" onclick="showPage('project-2')">
+      <div class="proj-nav-dir">← Vorige</div>
+      <div class="proj-nav-title">Roda Run</div>
+    </div>
+    <div class="proj-nav-item" onclick="showPage('project-4')">
+      <div class="proj-nav-dir">Volgende →</div>
+      <div class="proj-nav-title">The Design Papers</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: PROJECT 4 — The Design Papers
+══════════════════════════════════════════ -->
+<div class="page" id="page-project-4">
+
+  <div class="proj-page-header">
+    <a class="back-link" onclick="showPage('home')">← terug naar work</a>
+    <div class="proj-header-grid">
+      <div class="proj-header-left">
+        <h2 class="proj-page-title">The Design Papers</h2>
+        <p class="proj-page-subtitle">
+          Een fictief online magazine waarvoor ik het volledige webontwerp verzorgde en een eigen artikel schreef over de verslaving aan social media.
+        </p>
+      </div>
+      <div class="proj-site-preview">
+        <iframe src="https://jobdg97.github.io/DesignPapers/" title="Design Papers" scrolling="no"></iframe>
+        <div class="proj-site-preview-overlay">
+          <a class="proj-site-preview-btn" href="https://jobdg97.github.io/DesignPapers/" target="_blank">
+            Bekijk het magazine →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-page-body">
+
+    <div class="proj-body-main">
+
+      <div class="content-section">
+        <p class="content-eyebrow">Het proces</p>
+        <h3 class="content-heading">Uitdaging &amp; aanpak</h3>
+        <p class="content-body">
+          Voor dit project ontwierp ik een fictief online magazine genaamd The Design Papers.
+          De uitdaging was om een geloofwaardige en visueel sterke magazinesite te bouwen,
+          én daar inhoudelijk invulling aan te geven met een eigen artikel.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          Ik koos voor het onderwerp social media verslaving — een actueel thema dat mij
+          persoonlijk bezighoudt. Om het artikel zo goed mogelijk te onderbouwen deed ik
+          zelf onderzoek en hield ik een interview met een expert op het gebied van social
+          media gebruik. De eigen fotografie die ik verwerkte in het artikel gaf het een
+          extra persoonlijk en authentiek karakter. De foto hieronder is de main foto geworden van mijn artikel.
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/designpapers.jpg" alt="Design Papers" />
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Mijn bijdrage</p>
+        <h3 class="content-heading">Wat ik heb gedaan</h3>
+        <p class="content-body">
+          Dit project was volledig solo — van concept tot oplevering. Ik ontwierp de volledige
+          website van het magazine, schreef het artikel van begin tot eind, verzorgde de
+          fotografie zelf en verwerkte die in de lay-out. Daarnaast hield ik een interview
+          met een expert om het verhaal over social media verslaving inhoudelijk te verdiepen.
+        </p>
+        <p class="content-body" style="margin-top: 16px;">
+          Het was een project waarbij design en redactioneel werk samenkwamen — ik moest
+          niet alleen nadenken over hoe de site eruitzag, maar ook over hoe het verhaal
+          verteld werd.
+        </p>
+      </div>
+
+      <div class="proj-image-main">
+        <img src="assets/thedcode.JPG" alt="The Design Papers" />
+      </div>
+
+      <div class="content-section">
+        <p class="content-eyebrow">Resultaat</p>
+        <h3 class="content-heading">Opgeleverd</h3>
+        <p class="content-body">
+          Het eindresultaat is een werkende site met een eigen artikel over
+          social media verslaving — onderbouwd met onderzoek, een expert-interview en eigen
+          fotografie. Een project dat laat zien dat ik niet alleen kan ontwerpen, maar ook
+          inhoudelijk kan denken en schrijven.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="proj-body-side">
+      <div class="side-group">
+        <div class="side-label">Rol</div>
+        <div class="side-value">Designer, Fotograaf &amp; Redacteur</div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Tools &amp; technologie</div>
+        <div class="side-tags">
+          <span class="side-tag">HTML/CSS</span>
+          <span class="side-tag">Figma</span>
+          <span class="side-tag">Photoshop</span>
+          <span class="side-tag">Lightroom</span>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-label">Opdrachtgever</div>
+        <div class="side-value">Communication en Multimedia Design</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Laatste project: gaat terug naar vorige project en terug naar home -->
+  <div class="proj-nav-bottom">
+    <div class="proj-nav-item" onclick="showPage('project-3')">
+      <div class="proj-nav-dir">← Vorige</div>
+      <div class="proj-nav-title">MiniBytes</div>
+    </div>
+    <div class="proj-nav-item" onclick="showPage('home')">
+      <div class="proj-nav-dir">Terug →</div>
+      <div class="proj-nav-title">Alle projecten</div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGINA: ABOUT
+     - hero met intro + foto (breder kader dan homepage)
+     - skills links, contact rechts
+══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <div>
+      <p class="hero-eyebrow">Over mij</p>
+      <h2 class="about-title">Wie ik ben &<br><em>wat ik kan</em></h2>
+      <p class="about-intro">
+        Ik ben Job de Groot, Multimedia Designer aan Hogeschool Zuyd Maastricht. Ik ben op mijn best als ik iets mag bedenken en vormgeven — van een sterk visueel concept tot een afgewerkte video. Audiovisueel design is waar mijn hart ligt: ik vertel graag verhalen door beeld en beweging, en zoek altijd naar de vorm die het beste past bij de boodschap.
+      </p>
+    </div>
+    <!-- about-hero-photo: zelfde foto-component als homepage, maar breder (4:3) en zonder extra zoom -->
+    <div class="hero-photo about-hero-photo">
+      <img src="assets/aboutfoto.jpg" alt="Job de Groot" />
+    </div>
+  </section>
+
+  <div class="about-body">
+
+    <!-- Linker kolom: skills met animerende balkjes -->
+    <div class="about-col">
+      <p class="about-col-title">Skills</p>
+
+      <div class="skill-item">
+        <span class="skill-name">Videobewerking</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:85%"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Figma</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:80%; animation-delay:.1s"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Fotografie</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:80%; animation-delay:.2s"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Adobe</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:75%; animation-delay:.3s"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Researching</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:60%; animation-delay:.4s"></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">HTML / CSS</span>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" style="width:50%; animation-delay:.5s"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rechter kolom: contactblok, volledig gecentreerd (#contact-section in CSS) -->
+    <div class="about-col" id="contact-section">
+      <div class="contact-wrap">
+        <p class="about-col-title">Neem contact op</p>
+
+        <p class="contact-text">
+          Op zoek naar een gemotiveerde stagiair, of wil je gewoon even kennismaken? Stuur me een mailtje, een appje of bel me, ik reageer altijd zo snel mogelijk!
+        </p>
+
+        <!-- mailto: opent direct het e-mailprogramma van de bezoeker -->
+        <a class="contact-email-btn" href="mailto:jobdegroot97@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+          </svg>
+          jobdegroot97@gmail.com
+        </a>
+
+        <!-- tel: opent het beldialoog op mobiel -->
+        <a class="contact-phone-btn" href="tel:0622482978">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          06 22 48 29 78
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-logo">Job de Groot</span>
+  </footer>
+
+</div>
+
+<script src="js/sketch.js"></script>
+
+</body>
+</html>
